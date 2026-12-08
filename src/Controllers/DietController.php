@@ -38,7 +38,12 @@ class DietController
             die('Dieta não encontrada.');
         }
 
-        require_once __DIR__ . '/../../vendor/setasign/fpdf/fpdf.php';
+        $fpdfPath = __DIR__ . '/../../lib/fpdf.php';
+        if (!file_exists($fpdfPath)) {
+            die('Biblioteca FPDF não encontrada. Coloque o arquivo fpdf.php na pasta lib/.');
+        }
+
+        require_once $fpdfPath;
         $pdf = new \FPDF();
         $pdf->AddPage();
         $pdf->SetFont('Arial', 'B', 16);
